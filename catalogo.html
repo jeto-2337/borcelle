@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Borcelle S.A. | Catálogo de Jarrones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/estilo-comun.css">
+    <link rel="stylesheet" href="css/catalogo.css">
+    <style>
+        /* ===== ESTILOS PARA ESPECIFICACIONES TÉCNICAS ===== */
+        .producto-especificaciones {
+            background: #f9f7f3;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin: 15px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 16px;
+            font-size: 0.82rem;
+            color: var(--gris-mineral);
+        }
+        .producto-especificaciones .especificacion {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .producto-especificaciones .especificacion i {
+            color: var(--azul-marino);
+            font-size: 0.85rem;
+            width: 16px;
+            text-align: center;
+        }
+        .producto-especificaciones .especificacion span {
+            font-weight: 600;
+            color: var(--texto-oscuro);
+        }
+        .producto-peso {
+            background: var(--arena);
+            color: var(--azul-oscuro);
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        /* Ajuste para imágenes */
+        .producto-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .producto-card:hover .producto-imagen img {
+            transform: scale(1.08);
+        }
+        .producto-imagen .icono-respaldo {
+            font-size: 4rem;
+            color: var(--azul-marino);
+            opacity: 0.5;
+        }
+        /* Tooltip para medidas */
+        .medidas-tooltip {
+            cursor: help;
+            border-bottom: 1px dotted var(--gris-mineral);
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de navegación con carrito -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">BORCELLE<span>.</span></div>
+            <div class="nav-enlaces">
+                <a href="index.html">Nosotros</a>
+                <a href="catalogo.html" class="activo">Catálogo</a>
+                <a href="#productos">Productos</a>
+            </div>
+            <div class="cart-icon" id="cart-toggle">
+                <i class="fas fa-shopping-bag"></i> 
+                <span>Carrito</span>
+                <span class="cart-count" id="cart-counter">0</span>
+                <div id="cart-items-list" class="cart-dropdown">
+                    <p class="cart-titulo"><strong>Tu pedido</strong></p>
+                    <div id="cart-items-container">Aún no hay productos.</div>
+                    <hr>
+                    <p><strong>Total: </strong>$<span id="cart-total">0</span> MXN</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Encabezado del catálogo -->
+    <section class="catalogo-header">
+        <div class="container">
+            <h1>Nuestro Catálogo</h1>
+            <p>Jarrones de vidrio de alta calidad · 5 diseños exclusivos · Exportación a Laos</p>
+            <p style="font-size:0.95rem; opacity:0.8; margin-top:5px;">
+                <i class="fas fa-box"></i> Todos los modelos: 17.5 cm alto × 12.5 cm ancho × 475 g
+            </p>
+        </div>
+    </section>
+
+    <!-- Sección de productos -->
+    <section class="productos-seccion" id="productos">
+        <div class="container">
+            <h2><i class="fas fa-vase"></i> Colección Borcelle</h2>
+            
+            <!-- Filtros de categoría -->
+            <div class="filtros">
+                <button class="filtro-btn activo" data-categoria="todos">Todos</button>
+                <button class="filtro-btn" data-categoria="geometrico">Geométricos</button>
+                <button class="filtro-btn" data-categoria="texturizado">Texturizados</button>
+                <button class="filtro-btn" data-categoria="dinamico">Dinámicos</button>
+            </div>
+
+            <!-- Grid de productos -->
+            <div class="productos-grid">
+                
+                <!-- ========== PRODUCTO 01: JARRÓN CLÁSICO ========== -->
+                <div class="producto-card" data-categoria="geometrico">
+                    <div class="producto-imagen">
+                        <img src="img/productos/jarron-clasico.jpg" 
+                             alt="Jarrón Clásico - Diseño geométrico"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i class="fas fa-cube icono-respaldo" style="display:none;"></i>
+                    </div>
+                    <div class="producto-info">
+                        <span class="producto-categoria">Geométrico</span>
+                        <h3>Jarrón Clásico</h3>
+                        <p>Diseño geométrico clásico que aporta elegancia y armonía a cualquier espacio.</p>
+                        
+                        <!-- Especificaciones -->
+                        <div class="producto-especificaciones">
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-v"></i> Alto: <span>17.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-h"></i> Ancho: <span>12.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-circle"></i> Apertura: <span>5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-square"></i> Cara: <span>4 cm</span>
+                            </div>
+                        </div>
+                        
+                        <div class="producto-peso">
+                            <i class="fas fa-weight-hanging"></i> 475 g
+                        </div>
+                        <div class="producto-precio">$490 MXN</div>
+                        <button class="btn-agregar" data-nombre="Jarrón Clásico" data-precio="490">
+                            <i class="fas fa-cart-plus"></i> Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========== PRODUCTO 02: JARRÓN RAYADO ========== -->
+                <div class="producto-card" data-categoria="texturizado">
+                    <div class="producto-imagen">
+                        <img src="img/productos/jarron-rayado.jpg" 
+                             alt="Jarrón Rayado - Relieves verticales"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i class="fas fa-grip-lines icono-respaldo" style="display:none;"></i>
+                    </div>
+                    <div class="producto-info">
+                        <span class="producto-categoria">Texturizado</span>
+                        <h3>Jarrón Rayado</h3>
+                        <p>Diseño con relieves verticales que brindan un estilo moderno y sofisticado.</p>
+                        
+                        <!-- Especificaciones -->
+                        <div class="producto-especificaciones">
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-v"></i> Alto: <span>17.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-h"></i> Ancho: <span>12.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-circle"></i> Apertura: <span>5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-square"></i> Cara: <span>4 cm</span>
+                            </div>
+                        </div>
+                        
+                        <div class="producto-peso">
+                            <i class="fas fa-weight-hanging"></i> 475 g
+                        </div>
+                        <div class="producto-precio">$492 MXN</div>
+                        <button class="btn-agregar" data-nombre="Jarrón Rayado" data-precio="492">
+                            <i class="fas fa-cart-plus"></i> Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========== PRODUCTO 03: JARRÓN DIAMANTE ========== -->
+                <div class="producto-card" data-categoria="texturizado">
+                    <div class="producto-imagen">
+                        <img src="img/productos/jarron-diamante.jpg" 
+                             alt="Jarrón Diamante - Textura tipo diamante"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i class="fas fa-gem icono-respaldo" style="display:none;"></i>
+                    </div>
+                    <div class="producto-info">
+                        <span class="producto-categoria">Texturizado</span>
+                        <h3>Jarrón Diamante</h3>
+                        <p>Textura tipo diamante que refleja la luz y realza la decoración.</p>
+                        
+                        <!-- Especificaciones -->
+                        <div class="producto-especificaciones">
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-v"></i> Alto: <span>17.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-h"></i> Ancho: <span>12.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-circle"></i> Apertura: <span>5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-square"></i> Cara: <span>4 cm</span>
+                            </div>
+                        </div>
+                        
+                        <div class="producto-peso">
+                            <i class="fas fa-weight-hanging"></i> 475 g
+                        </div>
+                        <div class="producto-precio">$495 MXN</div>
+                        <button class="btn-agregar" data-nombre="Jarrón Diamante" data-precio="495">
+                            <i class="fas fa-cart-plus"></i> Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========== PRODUCTO 04: JARRÓN ESPIRAL ========== -->
+                <div class="producto-card" data-categoria="dinamico">
+                    <div class="producto-imagen">
+                        <img src="img/productos/jarron-espiral.jpg" 
+                             alt="Jarrón Espiral - Diseño en espiral"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i class="fas fa-circle-notch icono-respaldo" style="display:none;"></i>
+                    </div>
+                    <div class="producto-info">
+                        <span class="producto-categoria">Dinámico</span>
+                        <h3>Jarrón Espiral</h3>
+                        <p>Diseño en espiral que aporta dinamismo y un toque contemporáneo.</p>
+                        
+                        <!-- Especificaciones -->
+                        <div class="producto-especificaciones">
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-v"></i> Alto: <span>17.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-h"></i> Ancho: <span>12.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-circle"></i> Apertura: <span>5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-square"></i> Cara: <span>4 cm</span>
+                            </div>
+                        </div>
+                        
+                        <div class="producto-peso">
+                            <i class="fas fa-weight-hanging"></i> 475 g
+                        </div>
+                        <div class="producto-precio">$498 MXN</div>
+                        <button class="btn-agregar" data-nombre="Jarrón Espiral" data-precio="498">
+                            <i class="fas fa-cart-plus"></i> Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========== PRODUCTO 05: JARRÓN BURBUJA ========== -->
+                <div class="producto-card" data-categoria="texturizado">
+                    <div class="producto-imagen">
+                        <img src="img/productos/jarron-burbuja.jpg" 
+                             alt="Jarrón Burbuja - Textura de burbujas"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i class="fas fa-circle icono-respaldo" style="display:none;"></i>
+                    </div>
+                    <div class="producto-info">
+                        <span class="producto-categoria">Texturizado</span>
+                        <h3>Jarrón Burbuja</h3>
+                        <p>Textura de burbujas que aporta un estilo artesanal y decorativo.</p>
+                        
+                        <!-- Especificaciones -->
+                        <div class="producto-especificaciones">
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-v"></i> Alto: <span>17.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-arrows-alt-h"></i> Ancho: <span>12.5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-circle"></i> Apertura: <span>5 cm</span>
+                            </div>
+                            <div class="especificacion">
+                                <i class="fas fa-square"></i> Cara: <span>4 cm</span>
+                            </div>
+                        </div>
+                        
+                        <div class="producto-peso">
+                            <i class="fas fa-weight-hanging"></i> 475 g
+                        </div>
+                        <div class="producto-precio">$500 MXN</div>
+                        <button class="btn-agregar" data-nombre="Jarrón Burbuja" data-precio="500">
+                            <i class="fas fa-cart-plus"></i> Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabla comparativa -->
+    <section style="padding:30px 0 70px; background: #f9f7f3;">
+        <div class="container">
+            <h2><i class="fas fa-table"></i> Tabla Comparativa</h2>
+            <div style="overflow-x:auto;">
+                <table style="width:100%; border-collapse:collapse; background:white; border-radius:20px; overflow:hidden; box-shadow:var(--sombra-suave);">
+                    <thead>
+                        <tr style="background:var(--azul-marino); color:white;">
+                            <th style="padding:16px; text-align:left;">Modelo</th>
+                            <th style="padding:16px;">Alto</th>
+                            <th style="padding:16px;">Ancho</th>
+                            <th style="padding:16px;">Apertura</th>
+                            <th style="padding:16px;">Cara</th>
+                            <th style="padding:16px;">Peso</th>
+                            <th style="padding:16px;">Precio</th>
+                            <th style="padding:16px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:14px 16px; font-weight:600;">Jarrón Clásico</td>
+                            <td style="padding:14px; text-align:center;">17.5 cm</td>
+                            <td style="padding:14px; text-align:center;">12.5 cm</td>
+                            <td style="padding:14px; text-align:center;">5 cm</td>
+                            <td style="padding:14px; text-align:center;">4 cm</td>
+                            <td style="padding:14px; text-align:center;">475 g</td>
+                            <td style="padding:14px; text-align:center; font-weight:700;">$490</td>
+                            <td style="padding:14px; text-align:center;"><button class="btn-agregar" data-nombre="Jarrón Clásico" data-precio="490" style="margin:0; padding:6px 14px; font-size:0.85rem;">Agregar</button></td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:14px 16px; font-weight:600;">Jarrón Rayado</td>
+                            <td style="padding:14px; text-align:center;">17.5 cm</td>
+                            <td style="padding:14px; text-align:center;">12.5 cm</td>
+                            <td style="padding:14px; text-align:center;">5 cm</td>
+                            <td style="padding:14px; text-align:center;">4 cm</td>
+                            <td style="padding:14px; text-align:center;">475 g</td>
+                            <td style="padding:14px; text-align:center; font-weight:700;">$492</td>
+                            <td style="padding:14px; text-align:center;"><button class="btn-agregar" data-nombre="Jarrón Rayado" data-precio="492" style="margin:0; padding:6px 14px; font-size:0.85rem;">Agregar</button></td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:14px 16px; font-weight:600;">Jarrón Diamante</td>
+                            <td style="padding:14px; text-align:center;">17.5 cm</td>
+                            <td style="padding:14px; text-align:center;">12.5 cm</td>
+                            <td style="padding:14px; text-align:center;">5 cm</td>
+                            <td style="padding:14px; text-align:center;">4 cm</td>
+                            <td style="padding:14px; text-align:center;">475 g</td>
+                            <td style="padding:14px; text-align:center; font-weight:700;">$495</td>
+                            <td style="padding:14px; text-align:center;"><button class="btn-agregar" data-nombre="Jarrón Diamante" data-precio="495" style="margin:0; padding:6px 14px; font-size:0.85rem;">Agregar</button></td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:14px 16px; font-weight:600;">Jarrón Espiral</td>
+                            <td style="padding:14px; text-align:center;">17.5 cm</td>
+                            <td style="padding:14px; text-align:center;">12.5 cm</td>
+                            <td style="padding:14px; text-align:center;">5 cm</td>
+                            <td style="padding:14px; text-align:center;">4 cm</td>
+                            <td style="padding:14px; text-align:center;">475 g</td>
+                            <td style="padding:14px; text-align:center; font-weight:700;">$498</td>
+                            <td style="padding:14px; text-align:center;"><button class="btn-agregar" data-nombre="Jarrón Espiral" data-precio="498" style="margin:0; padding:6px 14px; font-size:0.85rem;">Agregar</button></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:14px 16px; font-weight:600;">Jarrón Burbuja</td>
+                            <td style="padding:14px; text-align:center;">17.5 cm</td>
+                            <td style="padding:14px; text-align:center;">12.5 cm</td>
+                            <td style="padding:14px; text-align:center;">5 cm</td>
+                            <td style="padding:14px; text-align:center;">4 cm</td>
+                            <td style="padding:14px; text-align:center;">475 g</td>
+                            <td style="padding:14px; text-align:center; font-weight:700;">$500</td>
+                            <td style="padding:14px; text-align:center;"><button class="btn-agregar" data-nombre="Jarrón Burbuja" data-precio="500" style="margin:0; padding:6px 14px; font-size:0.85rem;">Agregar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-logo">BORCELLE</p>
+            <p>Apizaco, Tlaxcala · México | Exportación directa a Laos</p>
+            <p class="footer-copy">© 2025 Borcelle S.A. — Diseño que brilla, calidad que perdura.</p>
+        </div>
+    </footer>
+
+    <script src="js/carrito.js"></script>
+    <script>
+        // Filtro de productos por categoría
+        document.addEventListener('DOMContentLoaded', function() {
+            const filtroBtns = document.querySelectorAll('.filtro-btn');
+            const productos = document.querySelectorAll('.producto-card');
+
+            filtroBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filtroBtns.forEach(b => b.classList.remove('activo'));
+                    this.classList.add('activo');
+                    
+                    const categoria = this.getAttribute('data-categoria');
+                    
+                    productos.forEach(producto => {
+                        if (categoria === 'todos' || producto.getAttribute('data-categoria') === categoria) {
+                            producto.style.display = 'block';
+                        } else {
+                            producto.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

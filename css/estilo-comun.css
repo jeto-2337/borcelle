@@ -1,0 +1,301 @@
+/* ===== ESTILOS COMUNES BORCELLE S.A. ===== */
+:root {
+    --arena: #BCB4A9;
+    --crema: #EDE9E3;
+    --gris-mineral: #696863;
+    --azul-marino: #1B2A3B;
+    --azul-oscuro: #0F1C2A;
+    --dorado-suave: #C2A67A;
+    --texto-oscuro: #2C2C2C;
+    --sombra-suave: 0 12px 28px rgba(0, 0, 0, 0.04);
+    --borde-claro: #e8e2d8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--crema);
+    font-family: 'Inter', sans-serif;
+    color: var(--texto-oscuro);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--azul-marino);
+}
+
+h2 {
+    font-size: 2.4rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+}
+
+h2 i {
+    color: var(--gris-mineral);
+    font-size: 2rem;
+    background: rgba(188, 180, 169, 0.25);
+    padding: 10px;
+    border-radius: 50%;
+}
+
+h2::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--arena), transparent);
+    margin-left: 10px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: var(--azul-marino);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    background: rgba(27, 42, 59, 0.97);
+    backdrop-filter: blur(8px);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--crema);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--arena);
+}
+
+.nav-enlaces {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-enlaces a {
+    color: var(--crema);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.nav-enlaces a:hover,
+.nav-enlaces a.activo {
+    border-bottom-color: var(--arena);
+    color: var(--arena);
+}
+
+/* ===== CARRITO ===== */
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    background: rgba(237, 233, 227, 0.12);
+    padding: 12px 22px;
+    border-radius: 40px;
+    color: var(--crema);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+    border: 1px solid rgba(188, 180, 169, 0.4);
+}
+
+.cart-icon:hover {
+    background: rgba(237, 233, 227, 0.22);
+    border-color: var(--arena);
+}
+
+.cart-count {
+    background: var(--dorado-suave);
+    color: var(--azul-oscuro);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.cart-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 60px;
+    background: white;
+    border-radius: 24px;
+    padding: 20px;
+    width: 330px;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+    color: #1e1e1e;
+    border: 1px solid var(--arena);
+    z-index: 200;
+}
+
+.cart-titulo {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #e5dfd5;
+    padding-bottom: 6px;
+}
+
+.remove-item {
+    color: #b34a4a;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+/* ===== CARDS GENERALES ===== */
+.card {
+    background: white;
+    border-radius: 28px;
+    padding: 28px 24px;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--borde-claro);
+    transition: all 0.25s;
+    height: 100%;
+}
+
+.card:hover {
+    border-color: var(--arena);
+    box-shadow: 0 18px 30px rgba(105, 104, 99, 0.08);
+}
+
+/* ===== GRIDS ===== */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    margin-top: 25px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+    margin-top: 25px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+    margin-top: 25px;
+}
+
+/* ===== BOTONES ===== */
+.btn-agregar {
+    background: var(--azul-marino);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 10px;
+    font-family: 'Inter', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-agregar:hover {
+    background: #2d4055;
+    transform: translateY(-1px);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: var(--azul-oscuro);
+    color: var(--arena);
+    padding: 45px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    color: var(--crema);
+}
+
+.footer-copy {
+    margin-top: 12px;
+    color: var(--arena);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ===== BADGE/ESLOGAN ===== */
+.eslogan-badge {
+    font-size: 1.4rem;
+    font-style: italic;
+    background: rgba(188, 180, 169, 0.25);
+    backdrop-filter: blur(6px);
+    display: inline-block;
+    padding: 10px 28px;
+    border-radius: 40px;
+    margin: 20px 0;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 1.8rem;
+    }
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .nav-enlaces {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .cart-dropdown {
+        width: 280px;
+        right: -20px;
+    }
+}
